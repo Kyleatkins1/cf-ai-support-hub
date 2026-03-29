@@ -1,0 +1,14 @@
+{
+  "name": "@cf-ai-support-hub/widget",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.2",
+    "vite": "^5.0.0"
+  }
+}

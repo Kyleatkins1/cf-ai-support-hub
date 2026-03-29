@@ -1,0 +1,36 @@
+{
+  "name": "cf-ai-support-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted AI support widget platform built on Cloudflare Workers",
+  "workspaces": [
+    "packages/worker",
+    "packages/widget"
+  ],
+  "scripts": {
+    "dev:worker": "npm run dev --workspace=packages/worker",
+    "dev:widget": "npm run dev --workspace=packages/widget",
+    "build": "npm run build --workspaces",
+    "deploy": "npm run deploy --workspace=packages/worker",
+    "lint": "npm run lint --workspaces"
+  },
+  "keywords": [
+    "cloudflare-workers",
+    "ai",
+    "customer-support",
+    "chatbot",
+    "claude",
+    "openai",
+    "self-hosted",
+    "open-source"
+  ],
+  "author": "Veritas Technology Solutions <info@veritastech.io>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/cf-ai-support-hub.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

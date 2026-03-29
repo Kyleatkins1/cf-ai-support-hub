@@ -1,0 +1,36 @@
+name = "cf-ai-support-hub"
+main = "src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ─── KV Namespaces ────────────────────────────────────────────────────────────
+# Create with: npx wrangler kv namespace create RATE_LIMIT
+[[kv_namespaces]]
+binding = "RATE_LIMIT"
+id = "YOUR_KV_NAMESPACE_ID"
+
+# ─── D1 Database (optional logging) ──────────────────────────────────────────
+# Create with: npx wrangler d1 create support-hub-logs
+# Uncomment to enable:
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "support-hub-logs"
+# database_id = "YOUR_D1_DATABASE_ID"
+
+# ─── Environment Variables ───────────────────────────────────────────────────
+# Set secrets with: npx wrangler secret put SECRET_NAME
+#
+# Required secrets:
+#   AI_API_KEY        - Your Claude or OpenAI API key
+#   ALLOWED_ORIGINS   - Comma-separated list of allowed domains
+#                       e.g. "myapp.com,app.myapp.com,localhost:5173"
+#
+# Optional vars (can be set here or as secrets):
+[vars]
+AI_PROVIDER = "claude"            # "claude" | "openai"
+AI_MODEL = "claude-haiku-4-5-20251001"  # Model to use
+RATE_LIMIT_RPM = "20"             # Max requests per IP per minute
+ENABLE_LOGGING = "false"          # "true" to log to D1
+
+# ─── For OpenAI or compatible endpoints ──────────────────────────────────────
+# AI_BASE_URL = "https://api.openai.com/v1"  # Override for custom endpoints
